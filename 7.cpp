@@ -9,7 +9,7 @@
 #include <cstdlib>
 #include <ctime>
 using std::string;
-int main() {
+int meeeeain() {
 	using namespace std::chrono_literals;
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 	CONSOLE_SCREEN_BUFFER_INFO csbi;
