@@ -1,0 +1,4 @@
+﻿  7.cpp
+C:\Users\Академия\Documents\IDKHOWTONAME\7.cpp(163,13): warning C4244: аргумент: преобразование "time_t" в "unsigned int", возможна потеря данных
+C:\Users\Академия\Documents\IDKHOWTONAME\7.cpp(164,28): warning C4101: numer: неиспользованная локальная переменная
+  IDKHOWTONAME.vcxproj -> C:\Users\Академия\Documents\IDKHOWTONAME\x64\Debug\IDKHOWTONAME.exe

@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "IDKHOWTONAME\\x64\\Debug\\NOW5.obj",
+            "outputs": [
+                "IDKHOWTONAME\\x64\\Debug\\NOW5.cpp.obj.dt.module.json",
+                "IDKHOWTONAME\\x64\\Debug\\NOW5.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
