@@ -1,4 +1,4 @@
-﻿
+﻿#define NOMINMAX
 #include <iostream>
 #include <chrono>
 #include <string>
