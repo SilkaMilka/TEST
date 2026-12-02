@@ -1,2 +1,5 @@
 ﻿  8.cpp
+  8fct.cpp
+  Создание кода...
+C:\Users\Академия\Documents\IDKHOWTONAME\8fct.cpp(101,1): warning C4715: fact_of_passing: значение возвращается не при всех путях выполнения
   IDKHOWTONAME.vcxproj -> C:\Users\Академия\Documents\IDKHOWTONAME\x64\Debug\IDKHOWTONAME.exe

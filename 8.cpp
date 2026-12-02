@@ -1,4 +1,5 @@
 ﻿#define NOMINMAX
+#include <cassert>
 #include <iomanip>
 #include <iostream>
 #include <chrono>
@@ -66,6 +67,7 @@ int main() {
 		std::cout << "Введите кол-во штук товара: ";
 		std::cin >> quantity;
 		receipt(name_of_tovar,price_per_one,quantity);
+		std::cout << std::endl;
 	}
 	else if (num_of_q == 5) {
 		std::string user_data_name[3], user_data_lastname[3], user_data_birthyear[3];
@@ -82,7 +84,43 @@ int main() {
 		}
 	}
 	else if (num_of_q == 6) {
-		
+		int price_of_product, quantity_of_product;
+		std::cout << "Введите цену товара за одну шт.: ";
+		std::cin >> price_of_product;
+		std::cout << "Введить кол-во товара: ";
+		std::cin >> quantity_of_product;
+		clr('y');
+		std::cout << std::endl << "Цена товара за одну шт.: " << price_of_product << std::endl;
+		std::cout << "Кол-во товара: " << quantity_of_product << std::endl;
+		std::cout << "Сумма заказа: " << price_of_product * quantity_of_product;
+		std::cout << "Классификация: " << classification_of_product(price_of_product, quantity_of_product) << std::endl;
+	}
+	else if (num_of_q == 7) {
+		double quantity_of_questions, quantity_of_right_answers;
+		std::cout << "Введите кол-во вопросов: ";
+		std::cin >> quantity_of_questions;
+		std::cout << "Введите кол-во правельных ответов: ";
+		std::cin >> quantity_of_right_answers;
+		assert(quantity_of_right_answers <= quantity_of_questions);
+		std::cout << "Правильных ответов: " << percent_of_test(quantity_of_questions, quantity_of_right_answers) << "%" << std::endl;
+		std::cout << "Факт прохождения теста: " << sigmaboy(fact_of_passing(percent_of_test(quantity_of_questions, quantity_of_right_answers))) << std::endl;
+		std::cout << "Итоговый вердикт: " << test_passed_or_no(percent_of_test(quantity_of_questions, quantity_of_right_answers)) << std::endl;
+	}
+	else if (num_of_q == 8) {
+		int price_of_products_del, distanse_in_kilometrs;
+		bool podpiska_del;
+		std::cout << "Введите стоимость товаров: ";
+		std::cin >> price_of_products_del;
+		std::cout << "Введите расстояние доставки в километрах: ";
+		std::cin >> distanse_in_kilometrs;
+		std::cout << "Имеется ли подписка (1 - имеется, 0 - нет): ";
+		std::cin >> podpiska_del;
+		std::cout << "Стоимость товаров: " << price_of_products_del << " руб." << std::endl;
+		std::cout << "Расстояние доставки: " << distanse_in_kilometrs << " км" << std::endl;
+		std::cout << "Наличие подписки: " << sigmaboy(podpiska_del) << std::endl;
+		std::cout << "Право на бесплатную доставку: " << sigmaboy(free_devilery(podpiska_del, price_of_products_del)) << std::endl;
+		std::cout << "Стоимость доставки: " << delivery_price(free_devilery(podpiska_del, price_of_products_del), price_of_products_del, distanse_in_kilometrs) << std::endl;
+		std::cout << "Итоговая сумма к оплате: " << finale_price_of_all(price_of_products_del, delivery_price(free_devilery(podpiska_del, price_of_products_del), price_of_products_del, distanse_in_kilometrs)) << std::endl;
 	}
 	clr('n');
 	return 0;

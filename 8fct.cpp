@@ -76,3 +76,65 @@ std::string logins(std::string n, std::string ln, std::string yr) {
 	std::string login = n + "_" + ln + yr;
 	return login;
 }
+//ЗАДАНИЕ 6
+std::string classification_of_product(int price, int quantity) {
+	if (quantity >= 20) {
+		return "Оптовый заказ";
+	}
+	else {
+		if ((price * quantity) >= 10000) {
+			return "Крупный заказ";
+		}
+		else {
+			return "Обычный заказ";
+		}
+	}
+}
+//ЗАДАНИЕ 7
+double percent_of_test(double questions, double right) {
+	return (right / questions) * 100;
+}
+bool fact_of_passing(double percent) {
+	if (percent >= 60) {
+		return true;
+	}
+}
+
+std::string test_passed_or_no(double percent) {
+	if (percent < 60) {
+		return "Не зачтено";
+	}
+	else if (percent >= 60 && percent < 90) {
+		return "Зачтено";
+	}
+	else {
+		return "Отлично!";
+	}
+}
+//ЗАДАНИЕ 8
+bool free_devilery(bool subscribe, int price) {
+	if (price >= 5000) {
+		return true;
+	}
+	else if (price >= 2000 && subscribe == true) {
+		return true;
+	}
+	else {
+		return false;
+	}
+}
+int delivery_price(bool fd, int price, int kilometrs) {
+	if (fd == true) {
+		return 0;
+	}
+	else {
+		int result = 125;
+		for (int i = 0; i < kilometrs; i++) {
+			result += 20;
+		}
+		return result;
+	}
+}
+int finale_price_of_all(int price, int delivery_price) {
+	return price + delivery_price;
+}
