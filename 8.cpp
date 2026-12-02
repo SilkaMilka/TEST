@@ -1,4 +1,5 @@
 ﻿#define NOMINMAX
+#include <iomanip>
 #include <iostream>
 #include <chrono>
 #include <string>
@@ -19,21 +20,29 @@ int main() {
 		return 1;
 	}
 	WORD originalAttributes = csbi.wAttributes;
-	setlocale(LC_ALL, "");
+	setlocale(LC_ALL, " ");
 	SetConsoleOutputCP(1251);
 	SetConsoleCP(1251);
 	int num_of_q;
 	std::cout << "Введите номер задания: ";
 	std::cin >> num_of_q;
 	if (num_of_q == 1) {
-		
-	}
-	else if (num_of_q == 2) {
 		int stoyanka;
 		std::cout << "Введите продолжительность стоянки в минутах: ";
 		std::cin >> stoyanka;
 		std::cout << "К оплате: " << stoimost_parkovki(oplata_chasi(stoyanka));
 
+	}
+	else if (num_of_q == 2) {
+		double stoimosttovara, razmerskidki, skidka, finalestoimost;
+		std::cout << "Введите исходную стоимость товара (от 1 до 100000): ";
+		std::cin >> stoimosttovara;
+		std::cout << "Введите размер скидки (от 0% до 50%): ";
+		std::cin >> razmerskidki;
+		skidka = skidkalol(stoimosttovara, razmerskidki);
+		finalestoimost = stoimostposle(skidka, stoimosttovara);
+		std::cout << "Скидка: " << skidka << std::endl;
+		std::cout << "Стоимость товара после скидки: " << finalestoimost << std::endl;
 	}
 	else if (num_of_q == 3) {
 		std::cout << "Введите статус блокировки аккаунта (1 - заблокирован, 0 - не заблокирован): ";
@@ -46,6 +55,34 @@ int main() {
 		bool bilet;
 		std::cin >> bilet;
 		std::cout << "Доступ к мероприятию: " << sigmaboy(requirments_lol(blokirovka, bilet, vozrast));
+	}
+	else if (num_of_q == 4) {
+		string name_of_tovar;
+		int price_per_one, quantity;
+		std::cout << "Введите название товара: ";
+		std::cin >> name_of_tovar;
+		std::cout << "Введите цену товара за одну штуку: ";
+		std::cin >> price_per_one;
+		std::cout << "Введите кол-во штук товара: ";
+		std::cin >> quantity;
+		receipt(name_of_tovar,price_per_one,quantity);
+	}
+	else if (num_of_q == 5) {
+		std::string user_data_name[3], user_data_lastname[3], user_data_birthyear[3];
+		for (int i = 0; i < 3; i++) {
+			std::cout << "Введите имя пользователя " << i + 1 << ": ";
+			std::cin >> user_data_name[i];
+			std::cout << "Введите фамилию пользователя " << i + 1 << ": ";
+			std::cin >> user_data_lastname[i];
+			std::cout << "Введите год рождения пользователя " << i + 1 << ": ";
+			std::cin >> user_data_birthyear[i];
+		}
+		for (int i = 0; i < 3; i++) {
+			std::cout << "Логин пользователя " << i + 1 << ": " << logins(user_data_name[i], user_data_lastname[i], user_data_birthyear[i]) << std::endl;
+		}
+	}
+	else if (num_of_q == 6) {
+		
 	}
 	clr('n');
 	return 0;
