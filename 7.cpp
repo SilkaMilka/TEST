@@ -17,6 +17,9 @@ int meeeeain() {
 		std::cerr << "Не удалось получить текущие атрибуты консоли." << std::endl;
 		return 1;
 	}
+
+	int age = 18;
+	bool is_adult = age > 18;
 	WORD originalAttributes = csbi.wAttributes;
 	setlocale(LC_ALL, "");
 	SetConsoleOutputCP(1251);

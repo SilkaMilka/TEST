@@ -21,3 +21,18 @@ std::string test_passed_or_no(double percent);
 bool free_devilery(bool subscribe, int price);
 int delivery_price(bool fd, int price, int kilometrs);
 int finale_price_of_all(int price, int delivery_price);
+//ЗАДАНИЕ 9
+int zarplata(int chas, int stavk);
+double prem(int chas, double zp);
+double uder(double zp, double prem);
+double raschet(double zp, double prem, double uder);
+//ЗАДАНИЕ 10
+bool prostoe(int chislo);
+//ЗАДАНИЕ 11
+bool propis(std::string password);
+bool stroch(std::string password);
+bool cifra(std::string password);
+int trebovania(bool first, bool second, bool third, int size);
+bool vse(bool first, bool second, bool third, int size);
+//ЗАДАНИЕ 12
+int factorial(int chislo);

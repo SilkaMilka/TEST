@@ -11,9 +11,12 @@
 #include <limits>
 #include <cstdlib>
 #include <ctime>
+
 using std::string;
+
 int main() {
 	using namespace std::chrono_literals;
+
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
 	CONSOLE_SCREEN_BUFFER_INFO csbi;
 	if (!GetConsoleScreenBufferInfo(hConsole, &csbi)) {
@@ -55,7 +58,9 @@ int main() {
 		std::cout << "Введите имеется ли билет (1 - имеется, 0 - не имеется): ";
 		bool bilet;
 		std::cin >> bilet;
-		std::cout << "Доступ к мероприятию: " << sigmaboy(requirments_lol(blokirovka, bilet, vozrast));
+		std::cout << "Доступ к мероприятию: " << sigmaboy(
+			requirments_lol(blokirovka, bilet, vozrast)
+		);
 	}
 	else if (num_of_q == 4) {
 		string name_of_tovar;
@@ -121,6 +126,64 @@ int main() {
 		std::cout << "Право на бесплатную доставку: " << sigmaboy(free_devilery(podpiska_del, price_of_products_del)) << std::endl;
 		std::cout << "Стоимость доставки: " << delivery_price(free_devilery(podpiska_del, price_of_products_del), price_of_products_del, distanse_in_kilometrs) << std::endl;
 		std::cout << "Итоговая сумма к оплате: " << finale_price_of_all(price_of_products_del, delivery_price(free_devilery(podpiska_del, price_of_products_del), price_of_products_del, distanse_in_kilometrs)) << std::endl;
+	}
+	else if (num_of_q == 9) {
+		int chasi, stavka;
+		std::cout << "Введите кол-во отработанных часов: ";
+		std::cin >> chasi;
+		std::cout << "Введите часовую ставку: ";
+		std::cin >> stavka;
+		std::cout << "Основная З/П: " << zarplata(chasi, stavka) << std::endl;
+		std::cout << "Премия: " << prem(chasi, zarplata(chasi, stavka)) << std::endl;
+		std::cout << "Сумма удержания: " << uder(zarplata(chasi, stavka), prem(chasi, zarplata(chasi, stavka))) << std::endl;
+		std::cout << "Итоговая выплата: " << raschet(zarplata(chasi, stavka), prem(chasi, zarplata(chasi, stavka)), uder(zarplata(chasi, stavka), prem(chasi, zarplata(chasi, stavka))));
+		}
+	else if (num_of_q == 10) {
+		int elementov, temp_elem, summa = 0, skoko = 0;
+		std::cout << "Введите кол-во элементов в массиве: ";
+		std::cin >> elementov;
+		for (int i = 1; i <= elementov; i++) {
+			temp_elem = 0;
+			std::cout << "Введите элемент num " << i << ": ";
+			std::cin >> temp_elem;
+			if (prostoe(temp_elem) == true) {
+				summa += temp_elem;
+				skoko++;
+			}
+		}
+		std::cout << "Кол-во введенных простых чисел: " << skoko << std::endl;
+		std::cout << "Сумма всех введенных простых чисел: " << summa << std::endl;
+	}
+	else if (num_of_q == 11) {
+		string password;
+		std::cout << "Введите пароль: ";
+		std::cin >> password;
+		std::cout << "Длинна пароля: " << password.size() << std::endl;
+		if (password.size() < 8) {
+			std::cout << "Символов больше 8: false" << std::endl;
+		}
+		else if (password.size() >= 8) {
+			std::cout << "Символов больше 8: true" << std::endl;
+		}
+		std::cout << "Наличие строчной буквы: " << sigmaboy(stroch(password)) << std::endl;
+		std::cout << "Наличие прописной буквы: " << sigmaboy(propis(password)) << std::endl;
+		std::cout << "Наличие цифры: " << sigmaboy(cifra(password)) << std::endl;
+		std::cout << "Кол-во выполненных требований: " << trebovania(stroch(password), propis(password), cifra(password), password.size()) << std::endl;
+		std::cout << "Все требования выполнены: " << sigmaboy(vse(stroch(password), propis(password), cifra(password), password.size())) << std::endl;
+		if (vse(stroch(password), propis(password), cifra(password), password.size()) == true) {
+			std::cout << "Вывод: Пароль надежный";
+		}
+		else {
+			std::cout << "Вывод: Пароль не надежный";
+		}
+	}
+	else if (num_of_q == 12) {
+		int chis;
+		std::cout << "Введите число: ";
+		std::cin >> chis;
+		clr('y');
+		std::cout << "Введенное число: " << chis << std::endl;
+		std::cout << "Факториал введенного числа: !" << chis << " = " << factorial(chis) << std::endl;
 	}
 	clr('n');
 	return 0;

@@ -33,24 +33,8 @@ double stoimostposle(double skidka, double nachalstoimost) {
 // ЗАДАНИЕ 3
 
 bool requirments_lol(bool blokirovka, bool bilet, int vozrast) {
-	if (blokirovka == true) {
-		return 0;
-	}
-	else {
-		if (vozrast < 18) {
-			return 0;
-		}
-		else {
-			if (bilet == false) {
-				return 0;
-			}
-			else {
-				return 1;
-			}
-		}
-	}
+	return blokirovka == false && bilet == true && vozrast >= 18;
 }
-
 // ЗАДАНИЕ 4
 
 void receipt(std::string name, int price, int quan) {
@@ -95,9 +79,7 @@ double percent_of_test(double questions, double right) {
 	return (right / questions) * 100;
 }
 bool fact_of_passing(double percent) {
-	if (percent >= 60) {
-		return true;
-	}
+	return percent >= 60;
 }
 
 std::string test_passed_or_no(double percent) {
@@ -113,16 +95,9 @@ std::string test_passed_or_no(double percent) {
 }
 //ЗАДАНИЕ 8
 bool free_devilery(bool subscribe, int price) {
-	if (price >= 5000) {
-		return true;
-	}
-	else if (price >= 2000 && subscribe == true) {
-		return true;
-	}
-	else {
-		return false;
-	}
+	return price >= 5000 || (price >= 2000 && subscribe == true);
 }
+
 int delivery_price(bool fd, int price, int kilometrs) {
 	if (fd == true) {
 		return 0;
@@ -137,4 +112,85 @@ int delivery_price(bool fd, int price, int kilometrs) {
 }
 int finale_price_of_all(int price, int delivery_price) {
 	return price + delivery_price;
+}
+//ЗАДАНИЕ 9
+int zarplata(int chas, int stavk) {
+	return chas * stavk;
+}
+double prem(int chas, double zp) {
+	if (chas > 160) {
+		return zp * 0.1;
+	}
+	else {
+		return 0;
+	}
+}
+double uder(double zp, double prem) {
+	return (zp + prem) * 0.13;
+}
+double raschet(double zp, double prem, double uder) {
+	return (zp + prem) - uder;
+}
+//ЗАДАНИЕ 10
+bool prostoe(int chislo) {
+	if (chislo == 1 || chislo == 0) {
+		return false;
+	}
+	for (int i = 2; i <= sqrt(chislo); i++) {
+		if (chislo % i == 0) {
+			return false;
+		}
+	}
+	return true;
+}
+//ЗАДАНИЕ 11
+bool propis(std::string password) {
+	for (int i = 0; i < password.size(); i++) {
+		if (isupper(password[i])) {
+			return true;
+		}
+	}
+	return false;
+}
+bool stroch(std::string password) {
+	for (int i = 0; i < password.size(); i++) {
+		if (!isupper(password[i])) {
+			return true;
+		}
+	}
+	return false;
+}
+bool cifra(std::string password) {
+	for (int i = 0; i < password.max_size(); i++) {
+		if (isdigit(password[i])) {
+			return true;
+		}
+	}
+	return false;
+}
+int trebovania(bool first, bool second, bool third, int size) {
+	int kol_vo = 0;
+	if (size >= 8) {
+		kol_vo++;
+	}
+	if (first == true) {
+		kol_vo++;
+	}
+	if (second == true) {
+		kol_vo++;
+	}
+	if (third == true) {
+		kol_vo++;
+	}
+	return kol_vo;
+}
+bool vse(bool first, bool second, bool third, int size) {
+	return size >= 8 && first && second && third;
+}
+//ЗАДАНИЕ 12
+int factorial(int chislo) {
+	if (chislo <= 1) {
+		return 1;
+	}
+	return chislo * factorial(chislo - 1);
 }
