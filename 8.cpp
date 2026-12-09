@@ -14,7 +14,7 @@
 
 using std::string;
 
-int main() {
+int maisdadwn() {
 	using namespace std::chrono_literals;
 
 	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);

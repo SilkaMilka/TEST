@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "IDKHOWTONAME\\x64\\Debug\\9.obj",
+            "outputs": [
+                "IDKHOWTONAME\\x64\\Debug\\9.cpp.obj.dt.module.json",
+                "IDKHOWTONAME\\x64\\Debug\\9.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

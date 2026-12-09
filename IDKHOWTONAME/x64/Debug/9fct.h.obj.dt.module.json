@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "IDKHOWTONAME\\x64\\Debug\\9fct.obj",
+            "outputs": [
+                "IDKHOWTONAME\\x64\\Debug\\9fct.h.obj.dt.module.json",
+                "IDKHOWTONAME\\x64\\Debug\\9fct.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
